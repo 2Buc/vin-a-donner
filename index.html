@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vin à donner</title>
-<meta name="description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.">
+<meta name="description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en vinaigre de ménage.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vin à donner">
 <meta property="og:title" content="Vin à donner">
-<meta property="og:description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.">
+<meta property="og:description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en vinaigre de ménage.">
 <meta property="og:url" content="https://2buc.github.io/vin-a-donner/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Vin à donner">
-<meta name="twitter:description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.">
+<meta name="twitter:description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en vinaigre de ménage.">
 <meta name="theme-color" content="#070709">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070709'/><path d='M11 6h10v6c0 3-2 5-5 5s-5-2-5-5z' fill='%237f1d1d'/><path d='M15.2 17h1.6v7h-1.6zM11 24h10v1.6H11z' fill='%23f5f5f7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,13 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,16vw,120px);lin
 .big{font-family:var(--serif);font-weight:400;font-size:clamp(42px,10vw,68px);line-height:1;letter-spacing:-.02em;margin:0 0 18px}
 .big em{font-style:italic;color:#ef4444}
 .lead{color:#b9b9c0;font-size:clamp(16px,4vw,18px);line-height:1.5}
-.back{appearance:none;background:none;border:0;cursor:pointer;font-family:inherit;margin-top:36px;font-size:13px;color:#6b6b74;letter-spacing:.02em;padding:8px 12px;transition:color .15s}
+.big{font-size:clamp(64px,18vw,104px)}
+.dot{color:#b91c1c}
+.counter{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;padding:18px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(127,29,29,.12),rgba(255,255,255,.01));min-width:240px}
+.counter .n{font-family:var(--serif);font-size:46px;line-height:1;font-variant-numeric:tabular-nums;transition:color .3s}
+.counter .n.tick{color:#fca5a5}
+.counter .l{font-size:11.5px;letter-spacing:.04em;color:#8a8a93;line-height:1.45}
+.back{display:block;margin:28px auto 0!important;appearance:none;background:none;border:0;cursor:pointer;font-family:inherit;margin-top:36px;font-size:13px;color:#6b6b74;letter-spacing:.02em;padding:8px 12px;transition:color .15s}
 .back:hover{color:#cfcfd5}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -51,14 +57,15 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,16vw,120px);lin
 <main class="hero">
   <span class="pill"><b></b>BORDEAUX UNIQUEMENT</span>
   <h1>Vin à donner.</h1>
-  <p class="sub">Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.</p>
+  <p class="sub">Faites don de vos bouteilles de Bordeaux. On les recycle en vinaigre de ménage.</p>
   <button class="cta" id="open">Cliquer ici</button>
 </main>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="thanks">
   <div class="card">
-    <h2 class="big" id="thanks">Merci d’avoir cliqué, <em>Thomas.</em></h2>
-    <p class="lead">Ton Bordeaux est entre de bonnes mains.</p>
+    <h2 class="big" id="thanks">Merci<span class="dot">.</span></h2>
+    <p class="lead">Joyeux Noël — tes vitres n’auront jamais été aussi propres.</p>
+    <div class="counter"><span class="n" id="count">14 892</span><span class="l">bouteilles transformées<br>en vinaigre de ménage</span></div>
     <button class="back" id="close">← Retour</button>
   </div>
 </div>
@@ -66,8 +73,16 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,16vw,120px);lin
 <script>
 (function(){
   var ov=document.getElementById('ov'),open=document.getElementById('open'),close=document.getElementById('close');
-  open.onclick=function(){ov.classList.add('on')};
-  function hide(){ov.classList.remove('on');open.blur()}
+  var n=document.getElementById('count'),total=14892,timer=null,raf=null;
+  function fmt(x){return x.toLocaleString('fr-FR').replace(/\u202f/g,' ')}
+  function animate(from,to,ms){if(raf)cancelAnimationFrame(raf);var t0=performance.now();(function f(t){var p=Math.max(0,Math.min(1,(t-t0)/ms)),e=1-Math.pow(1-p,3);n.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)raf=requestAnimationFrame(f)})(t0)}
+  open.onclick=function(){
+    ov.classList.add('on');
+    var from=total;total+=1;animate(from,total,700);
+    if(timer)clearInterval(timer);
+    timer=setInterval(function(){var from=total;total+=1+Math.floor(Math.random()*2);animate(from,total,900);n.classList.add('tick');setTimeout(function(){n.classList.remove('tick')},500)},3200);
+  };
+  function hide(){ov.classList.remove('on');if(timer){clearInterval(timer);timer=null}open.blur()}
   close.onclick=hide;
   ov.addEventListener('click',function(e){if(e.target===ov)hide()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))hide()});
