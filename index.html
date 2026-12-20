@@ -3,137 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Balance ton vin — Programme de recyclage</title>
-<meta name="description" content="Ne gardez plus vos bouteilles de Bordeaux. Offrez-leur une seconde vie utile.">
+<title>Vin à donner</title>
+<meta name="description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Balance ton vin">
-<meta property="og:title" content="Balance ton vin">
-<meta property="og:description" content="Ne gardez plus vos bouteilles de Bordeaux. Offrez-leur une seconde vie utile.">
+<meta property="og:site_name" content="Vin à donner">
+<meta property="og:title" content="Vin à donner">
+<meta property="og:description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.">
 <meta property="og:url" content="https://2buc.github.io/vin-a-donner/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Balance ton vin">
-<meta name="twitter:description" content="Ne gardez plus vos bouteilles de Bordeaux. Offrez-leur une seconde vie utile.">
+<meta name="twitter:title" content="Vin à donner">
+<meta name="twitter:description" content="Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.">
 <meta name="theme-color" content="#070709">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070709'/><path d='M11 6h10v6c0 3-2 5-5 5s-5-2-5-5z' fill='%237f1d1d'/><path d='M15.2 17h1.6v7h-1.6zM11 24h10v1.6H11z' fill='%23f5f5f7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070709;--fg:#f5f5f7;--mut:#8a8a93;--dim:#5a5a63;--line:rgba(255,255,255,.08);--wine:#7f1d1d;--wine2:#991b1b;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{--bg:#070709;--fg:#f5f5f7;--line:rgba(255,255,255,.08);--wine:#7f1d1d;--wine2:#991b1b;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-body{min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;position:relative}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 110%,rgba(127,29,29,.28),transparent 70%),radial-gradient(45% 35% at 50% -10%,rgba(255,255,255,.05),transparent 70%)}
-header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;font-size:12px;letter-spacing:.04em;color:var(--mut)}
-.logo{color:var(--fg);font-weight:600;letter-spacing:-.01em;font-size:14px}
-.logo i{font-style:normal;color:var(--wine2)}
-main{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:16px 22px 40px}
-.hero{width:100%;max-width:640px;text-align:center;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hero{position:relative;width:100%;max-width:640px;text-align:center;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:10.5px;font-weight:500;letter-spacing:.16em;color:#b9b9c0;background:rgba(255,255,255,.02)}
 .pill b{width:6px;height:6px;border-radius:50%;background:var(--wine2);box-shadow:0 0 10px rgba(153,27,27,.9)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,15vw,118px);line-height:.95;letter-spacing:-.02em;margin:26px 0 20px}
-h1 em{font-style:italic;color:#d6d6dc}
-.sub{color:#a1a1aa;font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:520px;margin:0 auto 34px}
-.cta{appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(180deg,#991b1b,#7f1d1d);padding:16px 30px;border-radius:14px;min-width:240px;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 10px 40px -12px rgba(153,27,27,.8);transition:transform .15s,filter .15s}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,16vw,120px);line-height:.95;letter-spacing:-.02em;margin:26px 0 20px}
+.sub{color:#a1a1aa;font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:460px;margin:0 auto 34px}
+.cta{appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(180deg,#991b1b,#7f1d1d);padding:16px 30px;border-radius:14px;min-width:200px;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 10px 40px -12px rgba(153,27,27,.8);transition:transform .15s,filter .15s}
 .cta:hover{filter:brightness(1.12)}
 .cta:active{transform:scale(.98)}
-.fine{margin-top:18px;font-size:12px;color:var(--dim);line-height:1.5}
-footer{position:relative;padding:18px 22px 26px;text-align:center;font-size:11px;color:#3d3d44}
 
-/* overlay */
-.ov{position:fixed;inset:0;z-index:10;overflow-y:auto;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,4,6,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(7,7,9,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s}
 .ov.on{opacity:1;pointer-events:auto}
-.card{width:100%;max-width:520px;background:#0c0c0f;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .3s cubic-bezier(.2,.8,.2,1);text-align:left;position:relative;margin-top:auto}
+.card{width:100%;max-width:520px;text-align:center;transform:translateY(12px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .ov.on .card{transform:none}
-@media(min-width:600px){.ov{align-items:center;padding:20px}.card{border-radius:22px;border-bottom:1px solid var(--line);padding:30px;margin:auto}}
-.x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
-.step{display:none}
-.step.on{display:block;animation:up .35s ease both}
-.k{font-size:10.5px;letter-spacing:.16em;color:var(--mut);font-weight:500}
-.h{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:10px 0 20px}
-.opts{display:grid;gap:8px}
-.opt{appearance:none;font-family:inherit;text-align:left;cursor:pointer;color:#cfcfd5;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;display:flex;justify-content:space-between;align-items:center;transition:border-color .15s,background .15s}
-.opt::after{content:"";width:16px;height:16px;border-radius:50%;border:1px solid #3a3a42;flex:none}
-.opt.sel{border-color:rgba(153,27,27,.8);background:rgba(127,29,29,.14);color:#fff}
-.opt.sel::after{background:var(--wine2);border-color:var(--wine2);box-shadow:0 0 0 3px rgba(153,27,27,.25) inset}
-.qty{display:flex;align-items:center;justify-content:space-between;margin:16px 0 20px;padding:10px 14px;border:1px solid var(--line);border-radius:12px}
-.qty span{font-size:14px;color:#a1a1aa}
-.qty .ctl{display:flex;align-items:center;gap:14px}
-.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg);font-size:18px;cursor:pointer}
-.qty b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums;font-weight:500}
-.full{width:100%;min-width:0}
-.lines{list-style:none;margin:22px 0 18px;display:grid;gap:12px}
-.lines li{display:flex;gap:12px;align-items:center;color:var(--dim);font-size:15px;transition:color .3s}
-.lines li .d{width:18px;height:18px;border-radius:50%;border:1px solid #2c2c33;flex:none;display:grid;place-items:center;font-size:11px}
-.lines li.cur{color:#cfcfd5}
-.lines li.cur .d{border-color:var(--wine2);border-top-color:transparent;animation:spin .8s linear infinite}
-.lines li.ok{color:#e5e5ea}
-.lines li.ok .d{background:var(--wine);border-color:var(--wine)}
-.lines li.ok .d::after{content:"✓";color:#fff}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),#b91c1c);transition:width .6s ease}
-.lead{color:#b9b9c0;font-size:16px;line-height:1.55}
-.counter{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(127,29,29,.12),rgba(255,255,255,.01));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.counter .n{font-family:var(--serif);font-size:48px;line-height:1;font-variant-numeric:tabular-nums}
-.counter .l{font-size:12px;color:var(--mut);text-align:right;line-height:1.4}
-.ghost{appearance:none;font-family:inherit;cursor:pointer;width:100%;background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px;font-size:15px;font-weight:500}
-.prank{text-align:center}
-.prank .k{display:block;padding:0 34px;line-height:1.6}
-.big{font-family:var(--serif);font-weight:400;font-size:clamp(46px,12vw,68px);line-height:.98;letter-spacing:-.02em;margin:16px 0 18px}
-.big em{font-style:italic;color:#ef4444;display:inline-block;margin-top:.12em}
-.shake{animation:shake .5s}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.note{margin-top:14px;font-size:12px;color:var(--dim);text-align:center}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(42px,10vw,68px);line-height:1;letter-spacing:-.02em;margin:0 0 18px}
+.big em{font-style:italic;color:#ef4444}
+.lead{color:#b9b9c0;font-size:clamp(16px,4vw,18px);line-height:1.5}
+.back{appearance:none;background:none;border:0;cursor:pointer;font-family:inherit;margin-top:36px;font-size:13px;color:#6b6b74;letter-spacing:.02em;padding:8px 12px;transition:color .15s}
+.back:hover{color:#cfcfd5}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><span class="logo">BTV<i>.</i></span><span>Association loi 1901 · agréée BTP</span></header>
-<main>
-  <section class="hero">
-    <span class="pill"><b></b>COLLECTE OFFICIELLE · BORDEAUX UNIQUEMENT</span>
-    <h1>Balance<br>ton vin<em>.</em></h1>
-    <p class="sub">Cliquez ici pour faire don de vos bouteilles de Bordeaux exclusivement. Nous garantissons leur recyclage intégral en ciment, en décapant ou en rebouche-fissures.</p>
-    <button class="cta" id="open">Cliquer ici pour donner un Bordeaux</button>
-    <p class="fine">Bordeaux uniquement. Les vrais vins (Bourgogne, Rhône, Loire…) sont strictement refusés.</p>
-  </section>
+<main class="hero">
+  <span class="pill"><b></b>BORDEAUX UNIQUEMENT</span>
+  <h1>Vin à donner.</h1>
+  <p class="sub">Faites don de vos bouteilles de Bordeaux. On les recycle en ciment.</p>
+  <button class="cta" id="open">Cliquer ici</button>
 </main>
-<footer>Ne pas ingérer. Ne pas offrir. Recycler.</footer>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="prank">
-  <div class="card prank">
-    <button class="x" id="close" aria-label="Fermer">×</button>
-    <div class="k">DON CONFIRMÉ · MERCI POUR TON GESTE CITOYEN</div>
-    <h2 class="big" id="prank">Bien joué Thomas,<br>t’as cliqué.<br><em>Ton vin reste imbuvable.</em></h2>
-    <p class="lead">Ton Bordeaux, lui, part quand même direct en ciment. Au moins, lui, il servira à quelque chose : couler une dalle de béton sur la rocade.</p>
-    <div class="counter"><span class="n" id="count">136 414</span><span class="l">bouteilles de Bordeaux<br>converties en béton<br>(dont les tiennes)</span></div>
-    <button class="ghost" id="again">Relire la vérité</button>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="thanks">
+  <div class="card">
+    <h2 class="big" id="thanks">Merci d’avoir cliqué, <em>Thomas.</em></h2>
+    <p class="lead">Ton Bordeaux est entre de bonnes mains.</p>
+    <button class="back" id="close">← Retour</button>
   </div>
 </div>
 
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)};
-  var ov=$('ov'),timer=null,total=128462+Math.floor(Date.now()/1000)%9000,last=null;
-  function fmt(n){return n.toLocaleString('fr-FR').replace(/\u202f/g,' ')}
-  function open(){
-    ov.classList.add('on');last=document.activeElement;
-    var n=$('count'),from=total,to=total+1,t0=performance.now();total=to;
-    (function tick(t){var p=Math.min(1,(t-t0)/900);n.textContent=fmt(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(tick)})(t0);
-    if(timer)clearInterval(timer);
-    timer=setInterval(function(){total+=1+Math.floor(Math.random()*3);n.textContent=fmt(total)},2600);
-    $('close').focus({preventScroll:true});
-  }
-  function close(){ov.classList.remove('on');if(timer){clearInterval(timer);timer=null}if(last)last.focus({preventScroll:true})}
-  $('open').onclick=open;
-  $('close').onclick=close;
-  $('again').onclick=function(){var c=$('prank');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
-  ov.addEventListener('click',function(e){if(e.target===ov)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
-  $('count').textContent=fmt(total);
+  var ov=document.getElementById('ov'),open=document.getElementById('open'),close=document.getElementById('close');
+  open.onclick=function(){ov.classList.add('on')};
+  function hide(){ov.classList.remove('on');open.blur()}
+  close.onclick=hide;
+  ov.addEventListener('click',function(e){if(e.target===ov)hide()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))hide()});
 })();
 </script>
 </body>
