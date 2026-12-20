@@ -80,6 +80,12 @@ footer{position:relative;padding:18px 22px 26px;text-align:center;font-size:11px
 .counter .n{font-family:var(--serif);font-size:48px;line-height:1;font-variant-numeric:tabular-nums}
 .counter .l{font-size:12px;color:var(--mut);text-align:right;line-height:1.4}
 .ghost{appearance:none;font-family:inherit;cursor:pointer;width:100%;background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px;font-size:15px;font-weight:500}
+.prank{text-align:center}
+.prank .k{display:block;padding:0 34px;line-height:1.6}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(46px,12vw,68px);line-height:.98;letter-spacing:-.02em;margin:16px 0 18px}
+.big em{font-style:italic;color:#ef4444}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .note{margin-top:14px;font-size:12px;color:var(--dim);text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -91,90 +97,42 @@ footer{position:relative;padding:18px 22px 26px;text-align:center;font-size:11px
     <span class="pill"><b></b>COLLECTE OFFICIELLE · BORDEAUX UNIQUEMENT</span>
     <h1>Balance<br>ton vin<em>.</em></h1>
     <p class="sub">Cliquez ici pour faire don de vos bouteilles de Bordeaux exclusivement. Nous garantissons leur recyclage intégral en ciment, en décapant ou en rebouche-fissures.</p>
-    <button class="cta" id="open">Donner mon Bordeaux</button>
+    <button class="cta" id="open">Cliquer ici pour donner un Bordeaux</button>
     <p class="fine">Bordeaux uniquement. Les vrais vins (Bourgogne, Rhône, Loire…) sont strictement refusés.</p>
   </section>
 </main>
 <footer>Ne pas ingérer. Ne pas offrir. Recycler.</footer>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <div class="card">
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="prank">
+  <div class="card prank">
     <button class="x" id="close" aria-label="Fermer">×</button>
-
-    <div class="step on" id="s1">
-      <div class="k">ÉTAPE 1 / 2 · IDENTIFICATION</div>
-      <h2 class="h" id="dlgT">Quel Bordeaux souhaitez-vous sauver du verre ?</h2>
-      <div class="opts" id="opts">
-        <button class="opt">Saint-Émilion « promis il est bon »</button>
-        <button class="opt">Médoc d’autoroute</button>
-        <button class="opt">Grand Cru invendable</button>
-        <button class="opt sel">N’importe quel Bordeaux (c’est pareil)</button>
-      </div>
-      <div class="qty"><span>Quantité (bouteilles)</span><div class="ctl"><button id="minus" aria-label="Moins">−</button><b id="qty">1</b><button id="plus" aria-label="Plus">+</button></div></div>
-      <button class="cta full" id="go">Recycler ma bouteille</button>
-    </div>
-
-    <div class="step" id="s2">
-      <div class="k">TRAITEMENT EN COURS</div>
-      <h2 class="h">Recyclage de votre Bordeaux…</h2>
-      <ul class="lines" id="lines">
-        <li><span class="d"></span>Analyse des tanins…</li>
-        <li><span class="d"></span>Neutralisation de la mauvaise foi bordelaise…</li>
-        <li><span class="d"></span>Transformation en sac de ciment 25 kg…</li>
-      </ul>
-      <div class="bar"><i id="bar"></i></div>
-    </div>
-
-    <div class="step" id="s3">
-      <div class="k">DON CONFIRMÉ</div>
-      <h2 class="h">Merci pour votre geste citoyen.</h2>
-      <p class="lead" id="lead">Votre bouteille servira bientôt à couler une dalle de béton sur la rocade.</p>
-      <div class="counter"><span class="n" id="count">128 462</span><span class="l">bouteilles de Bordeaux<br>converties en béton</span></div>
-      <button class="ghost" id="again">Donner une autre bouteille</button>
-      <p class="note" id="tannote"></p>
-    </div>
+    <div class="k">DON CONFIRMÉ · MERCI POUR TON GESTE CITOYEN</div>
+    <h2 class="big" id="prank">Thomas,<br>tu t’es fait <em>avoir&nbsp;!</em></h2>
+    <p class="lead">Ton Bordeaux, lui, part quand même direct en ciment. Au moins, lui, il servira à quelque chose : couler une dalle de béton sur la rocade.</p>
+    <div class="counter"><span class="n" id="count">136 414</span><span class="l">bouteilles de Bordeaux<br>converties en béton<br>(dont les tiennes)</span></div>
+    <button class="ghost" id="again">Relire la vérité</button>
   </div>
 </div>
 
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var ov=$('ov'),qty=1,total=128462+Math.floor(Date.now()/1000)%9000,timer=null,anim=[];
-  function step(n){['s1','s2','s3'].forEach(function(s,i){$(s).classList.toggle('on',i===n)})}
-  function open(){step(0);ov.classList.add('on')}
-  function close(){ov.classList.remove('on');stop()}
-  function stop(){anim.forEach(clearTimeout);anim=[];if(timer){clearInterval(timer);timer=null}}
+  var ov=$('ov'),timer=null,total=128462+Math.floor(Date.now()/1000)%9000,last=null;
   function fmt(n){return n.toLocaleString('fr-FR').replace(/\u202f/g,' ')}
+  function open(){
+    ov.classList.add('on');last=document.activeElement;
+    var n=$('count'),from=total,to=total+1,t0=performance.now();total=to;
+    (function tick(t){var p=Math.min(1,(t-t0)/900);n.textContent=fmt(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(tick)})(t0);
+    if(timer)clearInterval(timer);
+    timer=setInterval(function(){total+=1+Math.floor(Math.random()*3);n.textContent=fmt(total)},2600);
+    $('close').focus({preventScroll:true});
+  }
+  function close(){ov.classList.remove('on');if(timer){clearInterval(timer);timer=null}if(last)last.focus({preventScroll:true})}
   $('open').onclick=open;
   $('close').onclick=close;
+  $('again').onclick=function(){var c=$('prank');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
   ov.addEventListener('click',function(e){if(e.target===ov)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){
-    document.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel')}});
-  $('minus').onclick=function(){qty=Math.max(1,qty-1);$('qty').textContent=qty};
-  $('plus').onclick=function(){qty=Math.min(99,qty+1);$('qty').textContent=qty};
-  $('go').onclick=function(){
-    stop();step(1);
-    var li=document.querySelectorAll('#lines li'),bar=$('bar');
-    li.forEach(function(l){l.className=''});bar.style.width='0';
-    li[0].classList.add('cur');
-    anim.push(setTimeout(function(){bar.style.width='33%'},50));
-    anim.push(setTimeout(function(){li[0].className='ok';li[1].className='cur';bar.style.width='66%'},1100));
-    anim.push(setTimeout(function(){li[1].className='ok';li[2].className='cur'},2100));
-    anim.push(setTimeout(function(){li[2].className='ok';bar.style.width='100%'},3100));
-    anim.push(setTimeout(done,3500));
-  };
-  function done(){
-    step(2);
-    var sel=document.querySelector('.opt.sel').textContent;
-    $('lead').textContent=qty>1?'Vos bouteilles serviront bientôt à couler une dalle de béton sur la rocade.':'Votre bouteille servira bientôt à couler une dalle de béton sur la rocade.';
-    $('tannote').textContent='Lot accepté : '+qty+' × '+sel+'.';
-    var start=total;total+=qty;
-    var n=$('count'),t0=performance.now();
-    (function tick(t){var p=Math.min(1,(t-t0)/900);n.textContent=fmt(Math.round(start+(total-start)*p));if(p<1)requestAnimationFrame(tick)})(t0);
-    timer=setInterval(function(){total+=1+Math.floor(Math.random()*3);n.textContent=fmt(total)},2600);
-  }
-  $('again').onclick=function(){stop();step(0)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
   $('count').textContent=fmt(total);
 })();
 </script>
